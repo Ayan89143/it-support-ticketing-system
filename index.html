@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay · IT service desk</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="desk.js"></script>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+        <path fill="#65e5be" d="M1 10 18 1l17 9-17 9zM1 18l5-3 12 6.4L30 15l5 3-17 9zM1 26l5-3 12 6.4L30 23l5 3-17 9z"/>
+      </svg>Relay
+    </div>
+    <nav aria-label="Ticket views">
+      <h2>Workspace</h2>
+      <div id="views"></div>
+      <h2>Categories</h2>
+      <div id="categories"></div>
+    </nav>
+    <div class="profile"><span class="avatar a1">SE</span><div>Sam Ellis<small>Demo agent</small></div></div>
+  </aside>
+  <main>
+    <header>
+      <div><p class="eyebrow">IT service desk</p><h1 id="title">All tickets</h1></div>
+      <button class="primary" id="new" disabled><span data-icon="plus"></span>New ticket</button>
+    </header>
+    <section id="stats" aria-label="Filter by status"></section>
+    <section class="panel" aria-label="Tickets">
+      <div class="toolbar">
+        <label class="search"><span data-icon="search"></span>
+          <input type="search" id="query" placeholder="Search tickets, names or IDs" aria-label="Search tickets">
+        </label>
+        <select id="priority" aria-label="Filter by priority"></select>
+        <select id="sort" aria-label="Sort tickets">
+          <option>Recently updated</option><option>Oldest update</option><option>Highest priority</option>
+        </select>
+      </div>
+      <p id="problem" role="alert"></p>
+      <table>
+        <thead><tr><th>Ticket</th><th>Priority</th><th>Status</th><th>Assigned to</th><th>Updated</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" hidden>No matching tickets. <button id="clear">Clear filters</button></div>
+      <footer><span id="total" aria-live="polite">Loading tickets…</span>
+        <div><button id="prev" aria-label="Previous page" data-icon="left"></button>
+        <button id="next" aria-label="Next page" data-icon="right"></button></div>
+      </footer>
+    </section>
+  </main>
+  <dialog aria-labelledby="dialog-title">
+    <form>
+      <div class="heading"><h2 id="dialog-title"></h2><button type="button" class="dismiss" aria-label="Close" data-icon="close"></button></div>
+      <div id="fields"></div>
+      <p id="error" role="alert"></p>
+      <div class="actions"><button type="button" class="dismiss">Cancel</button><button class="primary" id="save">Save</button></div>
+      <section id="log"></section>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
