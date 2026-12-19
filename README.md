@@ -2,6 +2,10 @@
 
 Relay is a single-user help desk demo built with Python, SQLite and a browser interface. A support agent can triage requests, record troubleshooting steps and check how a ticket changed over time. Ten fictional tickets load on first use.
 
+## Dashboard Preview
+
+<img width="1845" height="946" alt="image" src="https://github.com/user-attachments/assets/d5bf63e5-5c85-4854-8475-a2deb8a5a35c" />
+
 ## Run in GitHub Codespaces
 
 1. Select **Code → Codespaces → Create codespace on main**.
